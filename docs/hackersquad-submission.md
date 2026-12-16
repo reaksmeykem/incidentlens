@@ -18,7 +18,7 @@ Indie (solo builder)
 Reaksmey Dev — solo developer — Phnom Penh, Cambodia
 
 ## Coding agent & Nexus model option
-- Coding agent used to build: Capy (AI coding agent) with the Fireworks Nexus CLI installed and signed in to the builder's Nexus account (`reaksmeydev0@gmail.com`).
+- Coding agent used to build: Capy (AI coding agent) with the Fireworks Nexus CLI installed and signed in to the builder's Nexus account .
 - Nexus model option: **Nexus Auto** (`model: "auto"` on every call).
 
 ## Links
@@ -56,7 +56,7 @@ Reaksmey Dev — solo developer — Phnom Penh, Cambodia
 
 The organizers require a redacted screenshot from your Nexus account dashboard. I cannot sign in to your Nexus account, so capture it yourself:
 
-1. Open https://nexus.fireworks.ai/routing — sign in with the same method you used for Nexus (`reaksmeydev0@gmail.com`).
+1. Open https://nexus.fireworks.ai/routing — sign in with the same method you used for Nexus .
 2. Set the date range to the build window (Dec 14–20, 2026, or today Dec 16).
 3. Make sure the view shows **models used** and **usage or spend**; switch to the **Cost** view if available.
 4. Redact/avoid showing any API keys, emails you don't want visible, or payment details. Keep model names, dates and spend visible.

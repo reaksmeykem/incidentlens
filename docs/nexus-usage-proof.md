@@ -38,7 +38,7 @@ Per-step detail for the final recorded UI run:
 ## How this activity connects to the project
 
 - The builder installed the **Nexus CLI** on the build machine and signed in to the
-  Nexus account `reaksmeydev0@gmail.com` (the credential is stored in the OS keyring
+  the builder's registered Nexus account (the credential is stored in the OS keyring
   and was also used to call the Fireworks inference API).
 - IncidentLens sends **every** reasoning step of its pipeline (triage, root cause,
   regression test, patch, and any revision) to the Fireworks inference API with
@@ -52,7 +52,7 @@ Per-step detail for the final recorded UI run:
 
 ## Still needed from your dashboard (official private proof)
 
-1. Sign in at https://nexus.fireworks.ai/routing with `reaksmeydev0@gmail.com`.
+1. Sign in at https://nexus.fireworks.ai/routing with the registered Nexus account.
 2. Select the build window date range (Dec 14–20, 2026).
 3. Capture **Nexus Usage** (by model) and **Cost** views; include estimated savings if shown.
 4. Redact keys, payment details and unrelated personal data.
