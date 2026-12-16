@@ -90,9 +90,9 @@ Status at handoff:
 | Project built and verified end to end | Done |
 | Public GitHub repository | Done — [github.com/reaksmeykem/incidentlens](https://github.com/reaksmeykem/incidentlens) |
 | Project overview (intended user, problem, approach) | Done — this document |
-| Demo video on HackerSquad (problem, walkthrough, live run, favorite Nexus feature) | **Needs recording** — follow `docs/demo-script.md` |
+| Demo video on HackerSquad (problem, walkthrough, live run, favorite Nexus feature) | Done — narrated screen recording of a real run (2:51, 1440×900, voiceover + captions): `docs/demo/incidentlens-demo.mp4` (also attached in the Capy thread). Upload the file on HackerSquad. |
 | Builder + track info | Reaksmey Dev · solo · Indie track · coding agent: Capy (AI coding agent) + Nexus CLI · model option: Nexus Auto |
-| Private Nexus usage proof | **Needs capture** — redacted screenshot from the builder's Nexus dashboard (models used + usage/spend during Dec 14–20 build window + estimated savings if shown), submitted through the organizers' private channel |
+| Private Nexus usage proof | Partly prepared — usage recorded from Fireworks API responses is in `docs/nexus-usage-proof.md`; the official redacted **Nexus dashboard screenshot** still needs the builder's sign-in at https://nexus.fireworks.ai/routing, then upload it through the organizers' private channel |
 | HackerSquad registration + final submission | **Needs the builder's account** — sign in with Google as reaksmeydev0@gmail.com; deadline Mon, Dec 21, 07:59 UTC |
 
 Suggested one-paragraph blurb for the HackerSquad form:
@@ -102,7 +102,7 @@ Suggested one-paragraph blurb for the HackerSquad form:
 ## Links and evidence
 
 - Public repository: [github.com/reaksmeykem/incidentlens](https://github.com/reaksmeykem/incidentlens)
-- Demo video (HackerSquad): _(add after recording)_
+- Demo video: [`docs/demo/incidentlens-demo.mp4`](demo/incidentlens-demo.mp4) (narrated screen recording of a real run, ~2:50)
 - Local preview: `npm start` → http://localhost:4173
 - Captured sample run: [`docs/sample-report.md`](sample-report.md) (with `sample-report.patch` and `sample-report.json`)
 - Screenshots: [`docs/screenshots/`](screenshots/)

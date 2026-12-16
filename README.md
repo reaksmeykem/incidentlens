@@ -71,6 +71,10 @@ Existing tests only cover `US`, `JP` and `DE`, so the suite stays green while Ca
 - write a regression test for a `KH` order that fails on the current code,
 - change the mapping to `KH: 'APAC'` without breaking the other 10 tests.
 
+### Demo video
+
+A narrated ~2:50 walkthrough (screen recording of a real run, with voiceover and captions) is included at [`docs/demo/incidentlens-demo.mp4`](docs/demo/incidentlens-demo.mp4). It covers the problem, the live pipeline run, the verified report, and the Nexus routing ledger.
+
 ### Example run (live, captured in `docs/sample-report.md`)
 
 | # | Step | Routed model | Nexus time | Tokens | Cost |
