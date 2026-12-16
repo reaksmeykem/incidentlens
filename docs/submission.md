@@ -93,7 +93,7 @@ Status at handoff:
 | Demo video on HackerSquad (problem, walkthrough, live run, favorite Nexus feature) | Done — narrated screen recording of a real run (2:51, 1440×900, voiceover + captions): `docs/demo/incidentlens-demo.mp4` (also attached in the Capy thread). Upload the file on HackerSquad. |
 | Builder + track info | Reaksmey Dev · solo · Indie track · coding agent: Capy (AI coding agent) + Nexus CLI · model option: Nexus Auto |
 | Private Nexus usage proof | Partly prepared — usage recorded from Fireworks API responses is in `docs/nexus-usage-proof.md`; the official redacted **Nexus dashboard screenshot** still needs the builder's sign-in at https://nexus.fireworks.ai/routing, then upload it through the organizers' private channel |
-| HackerSquad registration + final submission | **Needs the builder's account** — sign in with Google as reaksmeydev0@gmail.com; deadline Mon, Dec 21, 07:59 UTC |
+| HackerSquad registration + final submission | **Submitted Dec 16, 2026, 07:58 UTC** — project page: https://hackersquad.io/events/fireworks-ultra-fast-buildathon/projects/cmxpts66r0072ps23fv9wizxr (video, repo and README visible to judges) |
 
 Suggested one-paragraph blurb for the HackerSquad form:
 

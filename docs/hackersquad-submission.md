@@ -1,5 +1,10 @@
 # IncidentLens — HackerSquad submission copy (paste-ready)
 
+## Submission status
+
+**Submitted for judging** on Dec 16, 2026, 07:58 UTC (HackerSquad project ID `cmxpts66r0072ps23fv9wizxr`).
+Public project page: https://hackersquad.io/events/fireworks-ultra-fast-buildathon/projects/cmxpts66r0072ps23fv9wizxr
+
 ## Project name
 IncidentLens
 
