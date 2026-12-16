@@ -81,6 +81,24 @@ All application code was written during the build week (December 16–20, 2026) 
 - Generated patches still deserve human review before merging; IncidentLens makes that review fast by putting evidence, reproduction, diff and test output in one report.
 - Runs are stored in memory in the server process; there is no database or auth layer.
 
+## HackerSquad submission checklist
+
+Status at handoff:
+
+| Item | Status |
+| --- | --- |
+| Project built and verified end to end | Done |
+| Public GitHub repository | Done — [github.com/reaksmeykem/incidentlens](https://github.com/reaksmeykem/incidentlens) |
+| Project overview (intended user, problem, approach) | Done — this document |
+| Demo video on HackerSquad (problem, walkthrough, live run, favorite Nexus feature) | **Needs recording** — follow `docs/demo-script.md` |
+| Builder + track info | Reaksmey Dev · solo · Indie track · coding agent: Capy (AI coding agent) + Nexus CLI · model option: Nexus Auto |
+| Private Nexus usage proof | **Needs capture** — redacted screenshot from the builder's Nexus dashboard (models used + usage/spend during Dec 14–20 build window + estimated savings if shown), submitted through the organizers' private channel |
+| HackerSquad registration + final submission | **Needs the builder's account** — sign in with Google as reaksmeydev0@gmail.com; deadline Mon, Dec 21, 07:59 UTC |
+
+Suggested one-paragraph blurb for the HackerSquad form:
+
+> IncidentLens is an automated incident responder for Node.js teams. Given production logs and a repository, it deterministically clusters the failure, triages and diagnoses it through Fireworks Nexus Auto, verifies every cited evidence line against source, generates a regression test that must fail on the buggy code, writes and retries a minimal patch until the regression test and the full suite pass, and produces a verified incident report with a per-step Nexus routing ledger. Built solo for the Indie track during the build week; zero npm dependencies; demo runs resolve the seeded ShopLite checkout incident in ~12–24 seconds for about $0.02 with 4 Nexus calls.
+
 ## Links and evidence
 
 - Public repository: [github.com/reaksmeykem/incidentlens](https://github.com/reaksmeykem/incidentlens)
