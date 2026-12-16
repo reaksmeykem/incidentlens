@@ -83,7 +83,7 @@ All application code was written during the build week (December 16–20, 2026) 
 
 ## Links and evidence
 
-- Public repository: _(add after publishing to GitHub)_
+- Public repository: [github.com/reaksmeykem/incidentlens](https://github.com/reaksmeykem/incidentlens)
 - Demo video (HackerSquad): _(add after recording)_
 - Local preview: `npm start` → http://localhost:4173
 - Captured sample run: [`docs/sample-report.md`](sample-report.md) (with `sample-report.patch` and `sample-report.json`)

@@ -15,6 +15,8 @@ Every model turn goes through `https://api.fireworks.ai/inference/v1/chat/comple
 
 Zero npm dependencies. Node.js 22+ and a Fireworks/Nexus API key are all you need.
 
+**Repository:** [github.com/reaksmeykem/incidentlens](https://github.com/reaksmeykem/incidentlens)
+
 ![IncidentLens landing page](docs/screenshots/landing.png)
 
 | Verified incident report | Root cause, evidence & Nexus routing ledger |
