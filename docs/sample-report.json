@@ -1,0 +1,384 @@
+{
+  "generatedAt": "2026-12-16T06:46:13.802Z",
+  "durationMs": 12408,
+  "repo": {
+    "name": "shoplite",
+    "fileCount": 7
+  },
+  "incident": {
+    "title": "Checkout 500s for Cambodia (KH) orders: shipping rate lookup returns undefined",
+    "severity": "high",
+    "summary": "All checkout requests with country KH fail with a TypeError reading 'baseFee' inside getShippingQuote, returning HTTP 500 to the customer. The cluster C2 recorded 5 failures between 2026-12-15T09:15:03.447Z and 2026-12-15T09:20:12.709Z, all with country=KH and status=500. The single C1 event is a handled 400 rejection for an unsupported country (ZZ) and is not the incident.",
+    "primaryClusterId": "C2",
+    "affectedFlow": "POST /api/checkout -> checkout() in src/cart.js -> getShippingQuote() in src/shipping.js",
+    "impact": "Every checkout from Cambodia (KH) fails with a 500 error, so those customers cannot complete an order.",
+    "suspectedFiles": [
+      {
+        "file": "src/shipping.js",
+        "reason": "REGION_BY_COUNTRY maps KH to the zone 'sea', but SHIPPING_RATES defines only US, CA, EU and APAC, so SHIPPING_RATES['sea'] is undefined and rate.baseFee throws at line 33."
+      },
+      {
+        "file": "src/cart.js",
+        "reason": "checkout() calls getShippingQuote(address.country, itemCount) at line 26, which is the stack frame directly below the throw site."
+      },
+      {
+        "file": "src/server.js",
+        "reason": "The /api/checkout handler catches the thrown TypeError and responds with status 500, matching the observed status=500 field in the logs."
+      }
+    ],
+    "signals": [
+      "5 occurrences of TypeError: Cannot read properties of undefined (reading 'baseFee') at getShippingQuote (/app/src/shipping.js:33:26)",
+      "All 5 failures have observedFields country=KH and status=500",
+      "Stack trace shows the path checkout (/app/src/cart.js:26:29) -> getShippingQuote (/app/src/shipping.js:33:26)",
+      "src/shipping.js REGION_BY_COUNTRY contains KH: 'sea' while SHIPPING_RATES has no 'sea' entry",
+      "Failures span 2026-12-15T09:15:03.447Z to 2026-12-15T09:20:12.709Z with items counts of 1 and 2, so the failure is independent of item count"
+    ]
+  },
+  "parse": {
+    "lineCount": 78,
+    "levelCounts": {
+      "INFO": 38,
+      "WARN": 4,
+      "ERROR": 6
+    },
+    "errorEventCount": 6,
+    "warnEventCount": 4,
+    "clusters": [
+      {
+        "id": "C2",
+        "errorType": "TypeError",
+        "title": "TypeError: Cannot read properties of undefined (reading 'baseFee')",
+        "normalizedMessage": "TypeError: Cannot read properties of undefined (reading 'baseFee')",
+        "count": 5,
+        "firstTs": "2026-12-15T09:15:03.447Z",
+        "lastTs": "2026-12-15T09:20:12.709Z",
+        "topFrame": {
+          "fn": "getShippingQuote",
+          "file": "src/shipping.js",
+          "line": 33
+        },
+        "fields": {
+          "country": {
+            "KH": 5
+          },
+          "items": {
+            "1": 2,
+            "2": 3
+          },
+          "status": {
+            "500": 5
+          }
+        },
+        "sampleLines": [
+          "2026-12-15T09:15:03.447Z ERROR [checkout] order=ORD-10482 failed status=500",
+          "TypeError: Cannot read properties of undefined (reading 'baseFee')",
+          "    at getShippingQuote (/app/src/shipping.js:33:26)",
+          "    at checkout (/app/src/cart.js:26:29)",
+          "    at Server.<anonymous> (/app/src/server.js:24:31)",
+          "    at Server.emit (node:events:518:28)"
+        ]
+      },
+      {
+        "id": "C1",
+        "errorType": "ERROR",
+        "title": "order=ORD-10477 rejected status=400 reason=UNSUPPORTED_COUNTRY: ZZ",
+        "normalizedMessage": "order=<id> rejected status=<n> reason=UNSUPPORTED_COUNTRY: ZZ",
+        "count": 1,
+        "firstTs": "2026-12-15T09:13:01.888Z",
+        "lastTs": "2026-12-15T09:13:01.888Z",
+        "topFrame": null,
+        "fields": {
+          "country": {
+            "ZZ": 1
+          },
+          "items": {
+            "1": 1
+          },
+          "status": {
+            "400": 1
+          },
+          "reason": {
+            "UNSUPPORTED_COUNTRY:": 1
+          }
+        },
+        "sampleLines": [
+          "2026-12-15T09:13:01.888Z ERROR [checkout] order=ORD-10477 rejected status=400 reason=UNSUPPORTED_COUNTRY: ZZ"
+        ]
+      }
+    ]
+  },
+  "rootCause": {
+    "rootCause": "In src/shipping.js, REGION_BY_COUNTRY maps Cambodia (KH) to the zone 'sea' (line 23), but SHIPPING_RATES defines only US, CA, EU, and APAC. getShippingQuote() therefore resolves zone='sea', looks up SHIPPING_RATES['sea'] which is undefined, and then dereferences rate.baseFee at line 33, throwing the observed TypeError. The mapping is inconsistent with the rest of Southeast Asia, which is already mapped to APAC (SG, MY, TH, VN).",
+    "confidence": 0.99,
+    "evidence": [
+      {
+        "file": "src/shipping.js",
+        "line": 23,
+        "quote": "KH: 'sea',",
+        "explanation": "This is the faulty mapping: KH is assigned to a zone named 'sea'.",
+        "verified": true,
+        "actualLine": 23,
+        "sourceLine": "KH: 'sea',"
+      },
+      {
+        "file": "src/shipping.js",
+        "line": 31,
+        "quote": "const rate = SHIPPING_RATES[zone];",
+        "explanation": "For KH, zone is 'sea', and SHIPPING_RATES has no 'sea' entry, so rate becomes undefined.",
+        "verified": true,
+        "actualLine": 31,
+        "sourceLine": "const rate = SHIPPING_RATES[zone];"
+      },
+      {
+        "file": "src/shipping.js",
+        "line": 33,
+        "quote": "return roundMoney(rate.baseFee + rate.perItem * (billableItems - 1));",
+        "explanation": "This is the exact crash site from the stack trace: reading baseFee from the undefined rate throws the TypeError.",
+        "verified": true,
+        "actualLine": 33,
+        "sourceLine": "return roundMoney(rate.baseFee + rate.perItem * (billableItems - 1));"
+      },
+      {
+        "file": "src/shipping.js",
+        "line": 7,
+        "quote": "APAC: { baseFee: 4.5, perItem: 1.1 },",
+        "explanation": "The APAC rate exists and is already used for neighboring Southeast Asian countries, making APAC the correct existing zone for KH.",
+        "verified": true,
+        "actualLine": 7,
+        "sourceLine": "APAC: { baseFee: 4.5, perItem: 1.1 },"
+      }
+    ],
+    "whyItCrashes": "A checkout with country KH calls getShippingQuote('KH', itemCount), which maps KH to 'sea'. SHIPPING_RATES['sea'] is undefined, so evaluating rate.baseFee throws TypeError: Cannot read properties of undefined (reading 'baseFee'), which the server catches and returns as HTTP 500.",
+    "fixStrategy": "Change the KH entry in REGION_BY_COUNTRY from 'sea' to 'APAC' so KH resolves to the existing APAC shipping rate. This is the minimal source fix and aligns KH with the other Southeast Asian countries.",
+    "fixedFiles": [
+      "src/shipping.js"
+    ],
+    "regressionTestPlan": {
+      "description": "Verify that KH shipping resolves to the APAC rate and that checkout for a KH address completes without throwing, while unsupported countries still fail as before.",
+      "cases": [
+        "getShippingQuote('KH', 1) returns SHIPPING_RATES.APAC.baseFee (4.5).",
+        "getShippingQuote('KH', 2) returns 5.6 (4.5 + 1.1).",
+        "checkout(cart, { country: 'KH' }) succeeds and returns shipping 6.7 for the existing 3-item test cart.",
+        "getShippingQuote('ZZ', 1) still throws /UNSUPPORTED_COUNTRY/."
+      ]
+    }
+  },
+  "reproduction": {
+    "testFile": "test/incident-regression.test.js",
+    "content": "const test = require('node:test');\nconst assert = require('node:assert/strict');\nconst { getShippingQuote, SHIPPING_RATES } = require('../src/shipping');\nconst { checkout } = require('../src/cart');\n\ntest('KH shipping resolves to the APAC rate and checkout succeeds', () => {\n  assert.equal(getShippingQuote('KH', 1), SHIPPING_RATES.APAC.baseFee);\n  assert.equal(getShippingQuote('KH', 2), 5.6);\n\n  const cart = {\n    currency: 'USD',\n    items: [\n      { sku: 'KB-01', price: 49.99, qty: 1 },\n      { sku: 'CABLE-2', price: 9.5, qty: 2 },\n    ],\n  };\n  const order = checkout(cart, { country: 'KH', city: 'Phnom Penh' });\n  assert.equal(order.shipping, 6.7);\n});\n\ntest('unsupported countries are still rejected', () => {\n  assert.throws(() => getShippingQuote('ZZ', 1), /UNSUPPORTED_COUNTRY/);\n});\n",
+    "explanation": "On the buggy code, REGION_BY_COUNTRY maps KH to the nonexistent zone 'sea', so getShippingQuote('KH', 1) dereferences SHIPPING_RATES['sea'].baseFee and throws the same TypeError that causes the checkout 500s. The test asserts the fixed behavior: KH resolves to the existing APAC rate (baseFee 4.5, perItem 1.1), so 1 item costs 4.5, 2 items cost 5.6, and the 3-item cart ships for 6.7. It also verifies unsupported countries still throw UNSUPPORTED_COUNTRY, ensuring the fix does not weaken validation.",
+    "attempts": 1,
+    "beforeFix": {
+      "passed": false,
+      "exitCode": 1,
+      "timedOut": false,
+      "durationMs": 100,
+      "passCount": 1,
+      "failCount": 1,
+      "output": "✖ KH shipping resolves to the APAC rate and checkout succeeds (0.642712ms)\n✔ unsupported countries are still rejected (0.390909ms)\nℹ tests 2\nℹ suites 0\nℹ pass 1\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 53.434729\n\n✖ failing tests:\n\ntest at test/incident-regression.test.js:6:1\n✖ KH shipping resolves to the APAC rate and checkout succeeds (0.642712ms)\n  TypeError [Error]: Cannot read properties of undefined (reading 'baseFee')\n      at getShippingQuote (/tmp/incidentlens-sandboxes/run-wQHAqz/src/shipping.js:33:26)\n      at TestContext.<anonymous> (/tmp/incidentlens-sandboxes/run-wQHAqz/test/incident-regression.test.js:7:16)\n      at Test.runInAsyncScope (node:async_hooks:227:14)\n      at Test.run (node:internal/test_runner/test:1402:25)\n      at Test.start (node:internal/test_runner/test:1262:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)"
+    },
+    "baseline": {
+      "passed": true,
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 252,
+      "passCount": 10,
+      "failCount": 0,
+      "output": "✔ checks out a US order with shipping and tax (1.344042ms)\n✔ checks out a Japan order (0.23644ms)\n✔ applies a percentage coupon before tax (0.220736ms)\n✔ rejects malformed coupons (0.53292ms)\n✔ rejects empty carts (0.248758ms)\n✔ quotes US shipping for a single item (0.662242ms)\n✔ quotes US shipping for multiple items (0.12098ms)\n✔ quotes Japan (APAC) shipping (0.09515ms)\n✔ normalizes lowercase country codes (0.092126ms)\n✔ rejects unsupported countries (0.327315ms)\nℹ tests 10\nℹ suites 0\nℹ pass 10\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 183.110513"
+    }
+  },
+  "patch": {
+    "summary": "Change the KH entry in REGION_BY_COUNTRY from the nonexistent 'sea' zone to 'APAC', so Cambodian orders resolve to the existing APAC shipping rate instead of crashing on an undefined rate.",
+    "attempts": 1,
+    "attemptLog": [
+      {
+        "attempt": 1,
+        "files": [
+          "src/shipping.js"
+        ],
+        "summary": "Change the KH entry in REGION_BY_COUNTRY from the nonexistent 'sea' zone to 'APAC', so Cambodian orders resolve to the existing APAC shipping rate instead of crashing on an undefined rate.",
+        "allGreen": true,
+        "regressionPassed": true,
+        "suitePassed": true,
+        "passCount": 12,
+        "failCount": 0
+      }
+    ],
+    "changes": [
+      {
+        "file": "src/shipping.js",
+        "explanation": "KH was mapped to 'sea', a zone with no entry in SHIPPING_RATES, causing rate to be undefined and the TypeError at rate.baseFee. Mapping KH to 'APAC' (the zone already used for SG, MY, TH, VN) makes the lookup succeed and aligns Cambodia with the rest of Southeast Asia.",
+        "diff": "--- a/src/shipping.js\n+++ b/src/shipping.js\n@@ -20,7 +20,7 @@\n   MY: 'APAC',\n   TH: 'APAC',\n   VN: 'APAC',\n-  KH: 'sea',\n+  KH: 'APAC',\n };\n \n function getShippingQuote(country, itemCount) {"
+      }
+    ],
+    "testDiff": "--- /dev/null\n+++ b/test/incident-regression.test.js\n@@ -0,0 +1,23 @@\n+const test = require('node:test');\n+const assert = require('node:assert/strict');\n+const { getShippingQuote, SHIPPING_RATES } = require('../src/shipping');\n+const { checkout } = require('../src/cart');\n+\n+test('KH shipping resolves to the APAC rate and checkout succeeds', () => {\n+  assert.equal(getShippingQuote('KH', 1), SHIPPING_RATES.APAC.baseFee);\n+  assert.equal(getShippingQuote('KH', 2), 5.6);\n+\n+  const cart = {\n+    currency: 'USD',\n+    items: [\n+      { sku: 'KB-01', price: 49.99, qty: 1 },\n+      { sku: 'CABLE-2', price: 9.5, qty: 2 },\n+    ],\n+  };\n+  const order = checkout(cart, { country: 'KH', city: 'Phnom Penh' });\n+  assert.equal(order.shipping, 6.7);\n+});\n+\n+test('unsupported countries are still rejected', () => {\n+  assert.throws(() => getShippingQuote('ZZ', 1), /UNSUPPORTED_COUNTRY/);\n+});",
+    "filesChanged": [
+      "src/shipping.js"
+    ],
+    "fullDiff": "--- a/src/shipping.js\n+++ b/src/shipping.js\n@@ -20,7 +20,7 @@\n   MY: 'APAC',\n   TH: 'APAC',\n   VN: 'APAC',\n-  KH: 'sea',\n+  KH: 'APAC',\n };\n \n function getShippingQuote(country, itemCount) {\n--- /dev/null\n+++ b/test/incident-regression.test.js\n@@ -0,0 +1,23 @@\n+const test = require('node:test');\n+const assert = require('node:assert/strict');\n+const { getShippingQuote, SHIPPING_RATES } = require('../src/shipping');\n+const { checkout } = require('../src/cart');\n+\n+test('KH shipping resolves to the APAC rate and checkout succeeds', () => {\n+  assert.equal(getShippingQuote('KH', 1), SHIPPING_RATES.APAC.baseFee);\n+  assert.equal(getShippingQuote('KH', 2), 5.6);\n+\n+  const cart = {\n+    currency: 'USD',\n+    items: [\n+      { sku: 'KB-01', price: 49.99, qty: 1 },\n+      { sku: 'CABLE-2', price: 9.5, qty: 2 },\n+    ],\n+  };\n+  const order = checkout(cart, { country: 'KH', city: 'Phnom Penh' });\n+  assert.equal(order.shipping, 6.7);\n+});\n+\n+test('unsupported countries are still rejected', () => {\n+  assert.throws(() => getShippingQuote('ZZ', 1), /UNSUPPORTED_COUNTRY/);\n+});",
+    "verification": {
+      "regression": {
+        "passed": true,
+        "exitCode": 0,
+        "timedOut": false,
+        "durationMs": 119,
+        "passCount": 2,
+        "failCount": 0,
+        "output": "✔ KH shipping resolves to the APAC rate and checkout succeeds (0.781289ms)\n✔ unsupported countries are still rejected (0.39765ms)\nℹ tests 2\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 66.360664"
+      },
+      "fullSuite": {
+        "passed": true,
+        "exitCode": 0,
+        "timedOut": false,
+        "durationMs": 210,
+        "passCount": 12,
+        "failCount": 0,
+        "output": "✔ checks out a US order with shipping and tax (0.756642ms)\n✔ checks out a Japan order (0.154649ms)\n✔ applies a percentage coupon before tax (0.132497ms)\n✔ rejects malformed coupons (0.306404ms)\n✔ rejects empty carts (0.14824ms)\n✔ KH shipping resolves to the APAC rate and checkout succeeds (0.752916ms)\n✔ unsupported countries are still rejected (0.414714ms)\n✔ quotes US shipping for a single item (0.807758ms)\n✔ quotes US shipping for multiple items (0.186548ms)\n✔ quotes Japan (APAC) shipping (0.115ms)\n✔ normalizes lowercase country codes (0.096304ms)\n✔ rejects unsupported countries (0.426842ms)\nℹ tests 12\nℹ suites 0\nℹ pass 12\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 172.259493"
+      }
+    }
+  },
+  "nexus": {
+    "calls": [
+      {
+        "purpose": "incident triage",
+        "requestedModel": "auto",
+        "routedModel": "deepseek-v4p1-flash-1214-ultrafast",
+        "latencyMs": 1600,
+        "promptTokens": 2889,
+        "completionTokens": 633,
+        "totalTokens": 3522,
+        "reasoningTokens": 86,
+        "costUsd": 0.0016543499999999997,
+        "finishReason": "stop",
+        "contentChars": 1903,
+        "reasoningChars": 302,
+        "ok": true,
+        "httpCalls": 1,
+        "attemptModels": [
+          "deepseek-v4p1-flash-1214-ultrafast"
+        ],
+        "jsonAttempts": 1,
+        "jsonRepaired": false,
+        "stage": "triage"
+      },
+      {
+        "purpose": "root cause analysis",
+        "requestedModel": "auto",
+        "routedModel": "deepseek-v4p1-flash-1214-ultrafast",
+        "latencyMs": 3983,
+        "promptTokens": 3729,
+        "completionTokens": 3455,
+        "totalTokens": 7184,
+        "reasoningTokens": 2770,
+        "costUsd": 0.0065000249999999996,
+        "finishReason": "stop",
+        "contentChars": 2398,
+        "reasoningChars": 9486,
+        "ok": true,
+        "httpCalls": 1,
+        "attemptModels": [
+          "deepseek-v4p1-flash-1214-ultrafast"
+        ],
+        "jsonAttempts": 1,
+        "jsonRepaired": false,
+        "stage": "rca"
+      },
+      {
+        "purpose": "regression test generation",
+        "requestedModel": "auto",
+        "routedModel": "deepseek-v4p1-flash-1214-ultrafast",
+        "latencyMs": 1433,
+        "promptTokens": 3175,
+        "completionTokens": 964,
+        "totalTokens": 4139,
+        "reasoningTokens": 505,
+        "costUsd": 0.002596935,
+        "finishReason": "stop",
+        "contentChars": 1401,
+        "reasoningChars": 1623,
+        "ok": true,
+        "httpCalls": 1,
+        "attemptModels": [
+          "deepseek-v4p1-flash-1214-ultrafast"
+        ],
+        "jsonAttempts": 1,
+        "jsonRepaired": false,
+        "stage": "reproduce"
+      },
+      {
+        "purpose": "patch generation",
+        "requestedModel": "auto",
+        "routedModel": "glm-5p3",
+        "latencyMs": 4666,
+        "promptTokens": 3627,
+        "completionTokens": 481,
+        "totalTokens": 4108,
+        "reasoningTokens": 0,
+        "costUsd": 0.007194199999999999,
+        "finishReason": "stop",
+        "contentChars": 1429,
+        "reasoningChars": 0,
+        "ok": true,
+        "httpCalls": 1,
+        "attemptModels": [
+          "glm-5p3"
+        ],
+        "jsonAttempts": 1,
+        "jsonRepaired": false,
+        "stage": "patch"
+      }
+    ],
+    "totals": {
+      "calls": 4,
+      "promptTokens": 13420,
+      "completionTokens": 5533,
+      "totalTokens": 18953,
+      "costUsd": 0.017945509999999998,
+      "latencyMs": 11682
+    }
+  },
+  "stages": [
+    {
+      "id": "parse",
+      "title": "Parse logs & cluster errors",
+      "status": "done",
+      "durationMs": 3,
+      "summary": "78 log lines -> 6 error events -> 2 distinct error signatures"
+    },
+    {
+      "id": "triage",
+      "title": "Triage the incident with Nexus",
+      "status": "done",
+      "durationMs": 1601,
+      "summary": "Checkout 500s for Cambodia (KH) orders: shipping rate lookup returns undefined (high)"
+    },
+    {
+      "id": "rca",
+      "title": "Find root cause with Nexus",
+      "status": "done",
+      "durationMs": 3985,
+      "summary": "4/4 evidence lines verified · fix in src/shipping.js"
+    },
+    {
+      "id": "reproduce",
+      "title": "Reproduce with a failing test",
+      "status": "done",
+      "durationMs": 1806,
+      "summary": "Reproduced on attempt 1 · test fails before the fix (exit 1)"
+    },
+    {
+      "id": "patch",
+      "title": "Patch and verify with Nexus",
+      "status": "done",
+      "durationMs": 5005,
+      "summary": "Fixed src/shipping.js in 1 attempt · all tests pass"
+    },
+    {
+      "id": "verify",
+      "title": "Compile verified incident report",
+      "status": "done",
+      "durationMs": 0,
+      "summary": "Report ready"
+    }
+  ]
+}

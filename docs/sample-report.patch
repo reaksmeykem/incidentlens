@@ -1,0 +1,37 @@
+--- a/src/shipping.js
++++ b/src/shipping.js
+@@ -20,7 +20,7 @@
+   MY: 'APAC',
+   TH: 'APAC',
+   VN: 'APAC',
+-  KH: 'sea',
++  KH: 'APAC',
+ };
+ 
+ function getShippingQuote(country, itemCount) {
+--- /dev/null
++++ b/test/incident-regression.test.js
+@@ -0,0 +1,23 @@
++const test = require('node:test');
++const assert = require('node:assert/strict');
++const { getShippingQuote, SHIPPING_RATES } = require('../src/shipping');
++const { checkout } = require('../src/cart');
++
++test('KH shipping resolves to the APAC rate and checkout succeeds', () => {
++  assert.equal(getShippingQuote('KH', 1), SHIPPING_RATES.APAC.baseFee);
++  assert.equal(getShippingQuote('KH', 2), 5.6);
++
++  const cart = {
++    currency: 'USD',
++    items: [
++      { sku: 'KB-01', price: 49.99, qty: 1 },
++      { sku: 'CABLE-2', price: 9.5, qty: 2 },
++    ],
++  };
++  const order = checkout(cart, { country: 'KH', city: 'Phnom Penh' });
++  assert.equal(order.shipping, 6.7);
++});
++
++test('unsupported countries are still rejected', () => {
++  assert.throws(() => getShippingQuote('ZZ', 1), /UNSUPPORTED_COUNTRY/);
++});

@@ -1,0 +1,78 @@
+2026-12-15T09:00:00.102Z INFO [boot] shoplite v1.2.0 starting on port 8080
+2026-12-15T09:00:00.187Z INFO [boot] payment gateway configured (sandbox)
+2026-12-15T09:00:00.191Z INFO [boot] shipping rate table loaded zones=US,CA,EU,APAC
+2026-12-15T09:07:12.004Z INFO [checkout] POST /api/checkout order=ORD-10471 country=US items=2
+2026-12-15T09:07:12.019Z INFO [checkout] order=ORD-10471 completed total=72.43 shipping=7.24
+2026-12-15T09:08:45.331Z INFO [checkout] POST /api/checkout order=ORD-10472 country=JP items=1
+2026-12-15T09:08:45.342Z INFO [checkout] order=ORD-10472 completed total=58.49 shipping=4.5
+2026-12-15T09:09:02.118Z WARN [inventory] low stock sku=KB-01 remaining=3
+2026-12-15T09:09:58.771Z INFO [checkout] POST /api/checkout order=ORD-10473 country=DE items=3
+2026-12-15T09:09:58.790Z INFO [checkout] order=ORD-10473 completed total=98.15 shipping=7.75
+2026-12-15T09:10:31.562Z INFO [checkout] POST /api/checkout order=ORD-10474 country=SG items=2
+2026-12-15T09:10:31.570Z INFO [checkout] order=ORD-10474 completed total=63.99 shipping=5.6
+2026-12-15T09:10:44.900Z WARN [payments] gateway timeout on charge ch_8821, retrying attempt=2
+2026-12-15T09:11:05.210Z INFO [checkout] POST /api/checkout order=ORD-10475 country=US items=1
+2026-12-15T09:11:05.223Z INFO [checkout] order=ORD-10475 completed total=59.98 shipping=5.99
+2026-12-15T09:11:16.004Z INFO [http] GET /favicon.ico status=404
+2026-12-15T09:12:40.019Z INFO [checkout] POST /api/checkout order=ORD-10476 country=CA items=2
+2026-12-15T09:12:40.038Z INFO [checkout] order=ORD-10476 completed total=79.81 shipping=9.0
+2026-12-15T09:13:01.887Z INFO [checkout] POST /api/checkout order=ORD-10477 country=ZZ items=1
+2026-12-15T09:13:01.888Z ERROR [checkout] order=ORD-10477 rejected status=400 reason=UNSUPPORTED_COUNTRY: ZZ
+2026-12-15T09:14:22.104Z INFO [checkout] POST /api/checkout order=ORD-10481 country=US items=3
+2026-12-15T09:14:22.118Z INFO [checkout] order=ORD-10481 completed total=84.47 shipping=8.49
+2026-12-15T09:15:03.442Z INFO [checkout] POST /api/checkout order=ORD-10482 country=KH items=2
+2026-12-15T09:15:03.447Z ERROR [checkout] order=ORD-10482 failed status=500
+TypeError: Cannot read properties of undefined (reading 'baseFee')
+    at getShippingQuote (/app/src/shipping.js:33:26)
+    at checkout (/app/src/cart.js:26:29)
+    at Server.<anonymous> (/app/src/server.js:24:31)
+    at Server.emit (node:events:518:28)
+    at parserOnIncoming (node:_http_server:1172:12)
+2026-12-15T09:15:09.112Z INFO [checkout] POST /api/checkout order=ORD-10483 country=KH items=2
+2026-12-15T09:15:09.116Z ERROR [checkout] order=ORD-10483 failed status=500
+TypeError: Cannot read properties of undefined (reading 'baseFee')
+    at getShippingQuote (/app/src/shipping.js:33:26)
+    at checkout (/app/src/cart.js:26:29)
+    at Server.<anonymous> (/app/src/server.js:24:31)
+    at Server.emit (node:events:518:28)
+    at parserOnIncoming (node:_http_server:1172:12)
+2026-12-15T09:15:31.780Z INFO [http] GET /favicon.ico status=404
+2026-12-15T09:16:02.514Z INFO [checkout] POST /api/checkout order=ORD-10484 country=TH items=2
+2026-12-15T09:16:02.522Z INFO [checkout] order=ORD-10484 completed total=71.73 shipping=5.6
+2026-12-15T09:16:18.109Z WARN [payments] gateway timeout on charge ch_8893, retrying attempt=2
+2026-12-15T09:16:44.667Z INFO [checkout] POST /api/checkout order=ORD-10485 country=US items=2
+2026-12-15T09:16:44.681Z INFO [checkout] order=ORD-10485 completed total=70.41 shipping=7.24
+2026-12-15T09:17:20.003Z INFO [checkout] POST /api/checkout order=ORD-10486 country=KH items=1
+2026-12-15T09:17:20.009Z ERROR [checkout] order=ORD-10486 failed status=500
+TypeError: Cannot read properties of undefined (reading 'baseFee')
+    at getShippingQuote (/app/src/shipping.js:33:26)
+    at checkout (/app/src/cart.js:26:29)
+    at Server.<anonymous> (/app/src/server.js:24:31)
+    at Server.emit (node:events:518:28)
+    at parserOnIncoming (node:_http_server:1172:12)
+2026-12-15T09:17:50.422Z INFO [checkout] POST /api/checkout order=ORD-10487 country=VN items=4
+2026-12-15T09:17:50.435Z INFO [checkout] order=ORD-10487 completed total=120.55 shipping=7.8
+2026-12-15T09:18:33.912Z INFO [checkout] POST /api/checkout order=ORD-10488 country=KH items=1
+2026-12-15T09:18:33.916Z ERROR [checkout] order=ORD-10488 failed status=500
+TypeError: Cannot read properties of undefined (reading 'baseFee')
+    at getShippingQuote (/app/src/shipping.js:33:26)
+    at checkout (/app/src/cart.js:26:29)
+    at Server.<anonymous> (/app/src/server.js:24:31)
+    at Server.emit (node:events:518:28)
+    at parserOnIncoming (node:_http_server:1172:12)
+2026-12-15T09:19:01.338Z INFO [checkout] POST /api/checkout order=ORD-10489 country=MY items=2
+2026-12-15T09:19:01.349Z INFO [checkout] order=ORD-10489 completed total=66.18 shipping=5.6
+2026-12-15T09:19:44.556Z WARN [inventory] low stock sku=CABLE-2 remaining=2
+2026-12-15T09:20:12.703Z INFO [checkout] POST /api/checkout order=ORD-10491 country=KH items=2
+2026-12-15T09:20:12.709Z ERROR [checkout] order=ORD-10491 failed status=500
+TypeError: Cannot read properties of undefined (reading 'baseFee')
+    at getShippingQuote (/app/src/shipping.js:33:26)
+    at checkout (/app/src/cart.js:26:29)
+    at Server.<anonymous> (/app/src/server.js:24:31)
+    at Server.emit (node:events:518:28)
+    at parserOnIncoming (node:_http_server:1172:12)
+2026-12-15T09:20:45.001Z INFO [http] GET /favicon.ico status=404
+2026-12-15T09:21:10.224Z INFO [checkout] POST /api/checkout order=ORD-10492 country=US items=2
+2026-12-15T09:21:10.237Z INFO [checkout] order=ORD-10492 completed total=72.43 shipping=7.24
+2026-12-15T09:21:39.808Z INFO [checkout] POST /api/checkout order=ORD-10493 country=FR items=1
+2026-12-15T09:21:39.822Z INFO [checkout] order=ORD-10493 completed total=56.10 shipping=6.95
