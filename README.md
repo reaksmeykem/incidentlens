@@ -15,7 +15,7 @@ Every model turn goes through `https://api.fireworks.ai/inference/v1/chat/comple
 
 Zero npm dependencies. Node.js 22+ and a Fireworks/Nexus API key are all you need.
 
-**Repository:** [github.com/reaksmeykem/incidentlens](https://github.com/reaksmeykem/incidentlens) · **HackerSquad entry:** [IncidentLens project page](https://hackersquad.io/events/fireworks-ultra-fast-buildathon/projects/cmxpts66r0072ps23fv9wizxr)
+**Repository:** [github.com/reaksmeykem/incidentlens](https://github.com/reaksmeykem/incidentlens) · **HackerSquad project page:** [IncidentLens](https://hackersquad.io/events/fireworks-ultra-fast-buildathon/projects/cmxpts66r0072ps23fv9wizxr) · **Official Buildathon submission:** pending (opens Dec 18 PT; deadline Mon, Dec 21, 04:59 UTC — see [docs/official-submission-checklist.md](docs/official-submission-checklist.md))
 
 ![IncidentLens landing page](docs/screenshots/landing.png)
 

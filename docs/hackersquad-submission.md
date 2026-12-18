@@ -2,7 +2,7 @@
 
 ## Submission status
 
-**Submitted for judging** on Dec 16, 2026, 07:58 UTC (HackerSquad project ID `cmxpts66r0072ps23fv9wizxr`).
+**HackerSquad portal:** submitted Dec 16, 2026, 07:58 UTC (project ID `cmxpts66r0072ps23fv9wizxr`). **Update Dec 18:** organizers say HackerSquad-portal projects will not be reviewed — the official submission must go through https://ultra-fast-buildathon.fireworks.ai once it opens on Dec 18 (PT). See `docs/official-submission-checklist.md`.
 Public project page: https://hackersquad.io/events/fireworks-ultra-fast-buildathon/projects/cmxpts66r0072ps23fv9wizxr
 
 ## Project name
@@ -48,7 +48,7 @@ Reaksmey Dev — solo developer — Phnom Penh, Cambodia
 - Track: Indie
 - Builders: Reaksmey Dev (solo)
 - Coding agent: Capy + Nexus CLI (`nexus login`) — SDK/inference calls sent through Nexus Auto
-- Nexus model option: Nexus Auto (open + closed models as routed by Nexus)
+- Nexus model option: Nexus Auto — open-weights only (as registered on the official Buildathon site)
 - Country/region: Cambodia
 - Age 18+: yes
 
