@@ -73,7 +73,7 @@ Existing tests only cover `US`, `JP` and `DE`, so the suite stays green while Ca
 
 ### Demo video
 
-A narrated ~2:50 walkthrough (screen recording of a real run, with voiceover and captions) is included at [`docs/demo/incidentlens-demo.mp4`](docs/demo/incidentlens-demo.mp4). It covers the problem, the live pipeline run, the verified report, and the Nexus routing ledger.
+A narrated 2:22 walkthrough (screen recording of a real run, narrated in the builder's own voice with on-screen captions) is included at [`docs/demo/incidentlens-demo.mp4`](docs/demo/incidentlens-demo.mp4). It covers the problem, the live pipeline run, the verified report, and the Nexus routing ledger. The app also has a guided live-demo mode at `/?guided=1` for recording the official Buildathon demo studio take — see [`docs/recording-in-studio.md`](docs/recording-in-studio.md).
 
 ### Example run (live, captured in `docs/sample-report.md`)
 

@@ -216,5 +216,13 @@
     </footer>
 
     <script src="/app.js" defer></script>
+    <script>
+      if (new URLSearchParams(location.search).has('guided')) {
+        const s = document.createElement('script');
+        s.src = '/guided.js';
+        s.defer = true;
+        document.head.appendChild(s);
+      }
+    </script>
   </body>
 </html>
