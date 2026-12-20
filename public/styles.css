@@ -1537,6 +1537,52 @@ details.output pre {
   }
 }
 
+@media (max-width: 1500px) {
+  .routing-table {
+    table-layout: fixed;
+  }
+
+  .routing-table th:nth-child(1),
+  .routing-table td:nth-child(1) {
+    width: 5%;
+  }
+
+  .routing-table th:nth-child(2),
+  .routing-table td:nth-child(2) {
+    width: 19%;
+  }
+
+  .routing-table th:nth-child(3),
+  .routing-table td:nth-child(3) {
+    width: 30%;
+  }
+
+  .routing-table th:nth-child(4),
+  .routing-table td:nth-child(4) {
+    width: 14%;
+  }
+
+  .routing-table th:nth-child(5),
+  .routing-table td:nth-child(5) {
+    width: 14%;
+  }
+
+  .routing-table th:nth-child(6),
+  .routing-table td:nth-child(6) {
+    width: 18%;
+  }
+
+  .routing-table td {
+    overflow-wrap: anywhere;
+  }
+
+  .routing-table .model-chip {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
 @media (max-width: 680px) {
   .topbar {
     padding: 14px 16px;
